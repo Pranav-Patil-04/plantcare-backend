@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="auth-box">
+  <h1>Create your account</h1>
+  <p class="error" th:if="${error}" th:text="${error}"></p>
+  <form th:action="@{/signup}" method="post">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" maxlength="80" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="name@company.com" required>
+
+    <label for="password">Password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" minlength="8" maxlength="72" required>
+
+    <button type="submit" class="btn btn-primary btn-lg">Sign up</button>
+  </form>
+  <p class="muted">Already have an account? <a th:href="@{/login}">Login</a></p>
+</main>
+</th:block>
+</body>
+</html>

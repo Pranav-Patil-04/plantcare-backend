@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="cart-box">
+  <h1>Your Cart</h1>
+
+  <th:block th:if="${cart.items().isEmpty()}">
+    <p class="no-results">Your cart is empty.</p>
+    <a th:href="@{/shop}" class="btn btn-primary">Browse fertilizers</a>
+  </th:block>
+
+  <th:block th:unless="${cart.items().isEmpty()}">
+    <div class="table-wrap">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${cart.items()}">
+            <td th:text="${item.name()}"></td>
+            <td th:text="${'Rs ' + item.price()}"></td>
+            <td>
+              <form th:action="@{/cart/update/{id}(id=${item.productId()})}" method="post" class="qty-form">
+                <button type="submit" name="action" value="dec" class="qty-btn">−</button>
+                <span th:text="${item.qty()}"></span>
+                <button type="submit" name="action" value="inc" class="qty-btn">+</button>
+              </form>
+            </td>
+            <td th:text="${'Rs ' + item.subtotal()}"></td>
+            <td>
+              <form th:action="@{/cart/update/{id}(id=${item.productId()})}" method="post">
+                <button type="submit" name="action" value="remove" class="remove-btn">Remove</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary">
+      <p class="cart-total" th:text="${'Total: Rs ' + cart.total()}"></p>
+      <div class="cart-actions">
+        <a th:href="@{/shop}" class="btn">Continue shopping</a>
+        <a th:href="@{/checkout}" class="btn btn-primary">Proceed to checkout</a>
+      </div>
+    </div>
+  </th:block>
+</main>
+</th:block>
+</body>
+</html>

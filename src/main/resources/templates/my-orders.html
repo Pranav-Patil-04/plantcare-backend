@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="cart-box">
+  <h1>My Orders</h1>
+
+  <th:block th:if="${orders.isEmpty()}">
+    <p class="no-results">You have not placed any orders yet.</p>
+    <a th:href="@{/shop}" class="btn btn-primary">Browse fertilizers</a>
+  </th:block>
+
+  <th:block th:unless="${orders.isEmpty()}">
+    <div class="order-card" th:each="view : ${orders}">
+      <div class="order-head">
+        <span>Order <strong th:text="${'#' + view.order().orderNumber()}"></strong></span>
+        <span th:text="${view.date()}"></span>
+        <span class="order-status" th:text="${view.order().status()}"></span>
+      </div>
+      <ul class="summary-list">
+        <li th:each="item : ${view.order().items()}"
+            th:text="${item.name() + ' x ' + item.qty() + ' — Rs ' + item.subtotal()}"></li>
+      </ul>
+      <p class="order-total" th:text="${'Total: Rs ' + view.order().total()}"></p>
+    </div>
+  </th:block>
+</main>
+</th:block>
+</body>
+</html>

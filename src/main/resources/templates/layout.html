@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content, scripts)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" type="image/svg+xml" th:href="@{/image/leaf.svg}">
+</head>
+<body>
+  <th:block th:replace="~{fragments/navbar :: navbar}"></th:block>
+  <div class="container" th:insert="${content}"></div>
+  <th:block th:replace="${scripts}"></th:block>
+</body>
+</html>

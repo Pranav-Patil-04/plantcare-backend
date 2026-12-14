@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="cart-box">
+  <h1>Order placed successfully 🎉</h1>
+  <p class="muted" th:text="${'Thank you, ' + view.order().name() + '! Your fertilizer order has been received.'}"></p>
+
+  <p><strong>Order ID:</strong> <span th:text="${view.order().id()}"></span></p>
+  <p><strong>Status:</strong> <span th:text="${view.order().status()}"></span></p>
+  <p><strong>Payment:</strong> <span th:text="${view.order().paymentMethod() + ' (demo, no real payment)'}"></span></p>
+  <p><strong>Phone:</strong> <span th:text="${view.order().phone()}"></span></p>
+  <p><strong>Delivery address:</strong> <span th:text="${view.address()}"></span></p>
+
+  <div class="table-wrap">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item : ${view.order().items()}">
+          <td th:text="${item.name()}"></td>
+          <td th:text="${'Rs ' + item.price()}"></td>
+          <td th:text="${item.qty()}"></td>
+          <td th:text="${'Rs ' + item.subtotal()}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cart-summary">
+    <p class="cart-total" th:text="${'Total: Rs ' + view.order().total()}"></p>
+    <div class="cart-actions">
+      <a th:href="@{/my-orders}" class="btn">My orders</a>
+      <a th:href="@{/shop}" class="btn btn-primary">Continue shopping</a>
+    </div>
+  </div>
+</main>
+</th:block>
+</body>
+</html>

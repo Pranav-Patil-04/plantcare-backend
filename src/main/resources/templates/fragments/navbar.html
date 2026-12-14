@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="navbar" th:fragment="navbar">
+  <a th:href="@{/}" class="logo">🌿 PlantCare</a>
+
+  <nav class="nav-links">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/scan}">Scan</a>
+    <a th:href="@{/shop}">Shop</a>
+    <a th:href="@{/about}">About</a>
+  </nav>
+
+  <form th:action="@{/shop}" method="get" class="nav-search">
+    <input type="text" name="q" placeholder="Search fertilizers..." th:value="${q}">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+
+  <div class="nav-actions">
+    <a th:href="@{/cart}" class="cart" aria-label="Cart">🛒<span class="cart-count" th:if="${cartCount > 0}" th:text="${' ' + cartCount}"></span></a>
+    <th:block th:if="${currentUser != null}">
+      <span th:text="${'Hi, ' + currentUser}"></span>
+      <a th:href="@{/my-orders}" class="btn">My orders</a>
+      <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit" class="btn">Logout</button>
+      </form>
+    </th:block>
+    <th:block th:if="${currentUser == null}">
+      <a th:href="@{/login}" class="btn">Login</a>
+      <a th:href="@{/signup}" class="btn btn-primary">Sign up</a>
+    </th:block>
+  </div>
+</header>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="shop-box">
+  <h1>Fertilizers</h1>
+
+  <p class="search-info" th:if="${q != null and !q.isEmpty()}">Showing results for "<strong th:text="${q}"></strong>"</p>
+
+  <p class="no-results" th:if="${#lists.isEmpty(products)}">No fertilizers found. Try searching for something else.</p>
+
+  <div class="shop-grid">
+    <div class="product-card" th:each="p : ${products}">
+      <img th:src="${p.image}" th:alt="${p.name}" class="product-photo">
+      <h3 th:text="${p.name}"></h3>
+      <p class="muted" th:text="${p.info}"></p>
+      <p><strong th:text="${'Rs ' + p.price}"></strong></p>
+      <form th:action="@{/cart/add/{id}(id=${p.id})}" method="post">
+        <button type="submit" class="btn btn-primary">Add to cart</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div class="toast" th:if="${flash}" th:text="${flash}"></div>
+
+<div class="cart-bar" th:if="${cartCount > 0}">
+  <span th:text="${cartCount + ' item(s) in your cart'}"></span>
+  <a th:href="@{/cart}" class="btn btn-primary">View cart</a>
+</div>
+</th:block>
+</body>
+</html>

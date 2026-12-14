@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content}, ~{})}">
+<body>
+<th:block th:fragment="content">
+<main class="cart-box">
+  <h1>Checkout</h1>
+
+  <h3>Order summary</h3>
+  <ul class="summary-list">
+    <li th:each="item : ${cart.items()}"
+        th:text="${item.name() + ' x ' + item.qty() + ' — Rs ' + item.subtotal()}"></li>
+  </ul>
+  <p class="cart-total" th:text="${'Total: Rs ' + cart.total()}"></p>
+
+  <p class="error" th:if="${error}" th:text="${error}"></p>
+
+  <form th:action="@{/order}" method="post" class="checkout-form">
+    <label>Full name</label>
+    <input type="text" name="name" maxlength="100" required>
+
+    <label>Phone number</label>
+    <input type="tel" name="phone" pattern="[6-9][0-9]{9}" maxlength="10"
+           title="Enter a valid 10-digit mobile number" required>
+
+    <label>House no., building, street</label>
+    <input type="text" name="line1" maxlength="200" required>
+
+    <label>Area, colony (optional)</label>
+    <input type="text" name="line2" maxlength="200">
+
+    <label>Landmark (optional)</label>
+    <input type="text" name="landmark" maxlength="100">
+
+    <div class="form-row">
+      <div>
+        <label>City</label>
+        <input type="text" name="city" maxlength="80" required>
+      </div>
+      <div>
+        <label>PIN code</label>
+        <input type="text" name="pincode" pattern="[1-9][0-9]{5}" maxlength="6"
+               title="Enter a valid 6-digit PIN code" required>
+      </div>
+    </div>
+
+    <label>State</label>
+    <select name="state" required>
+      <option value="">Select state</option>
+      <option th:each="s : ${states}" th:value="${s}" th:text="${s}"></option>
+    </select>
+
+    <label>Payment method</label>
+    <select name="paymentMethod">
+      <option>Cash on Delivery</option>
+      <option>UPI (demo)</option>
+      <option>Card (demo)</option>
+    </select>
+
+    <p class="muted">This is a demo. No real payment is taken.</p>
+    <button type="submit" class="btn btn-primary">Place order</button>
+  </form>
+</main>
+</th:block>
+</body>
+</html>
